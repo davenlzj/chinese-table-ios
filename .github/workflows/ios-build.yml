@@ -1,0 +1,37 @@
+name: iOS Build Check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode version
+        run: xcodebuild -version
+
+      - name: List schemes
+        run: xcodebuild -project ChineseTableIOS/ChineseTable.xcodeproj -list
+
+      - name: Build iOS Simulator (no signing needed)
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild -project ChineseTableIOS/ChineseTable.xcodeproj \
+            -scheme ChineseTable \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build 2>&1 | tee xcodebuild.log
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: xcodebuild.log
