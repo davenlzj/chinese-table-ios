@@ -27,7 +27,7 @@ struct FlexibleString: Codable {
 // MARK: - 主数据
 
 struct Step: Codable, Identifiable {
-    var id: Int { hashValue }
+    var id: String { "\(t)|\(m)|\(sec)" }
     let t: String
     let m: String
     let sec: String
@@ -183,9 +183,9 @@ struct CommentItem: Codable, Identifiable {
     let tag: String
     let plan: String
     let txt: String
-    let photos: [String]
-    let status: String
-    let reviewNote: String
+    var photos: [String]
+    var status: String
+    var reviewNote: String
     let help: Int
     let d: String
 }
