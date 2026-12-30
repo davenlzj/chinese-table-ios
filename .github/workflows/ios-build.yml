@@ -40,8 +40,24 @@ jobs:
             -configuration Debug \
             -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/DerivedData \
             CODE_SIGNING_ALLOWED=NO \
             build 2>&1 | tee xcodebuild.log
+
+      - name: Package simulator app
+        shell: bash
+        run: |
+          set -e
+          APP="build/DerivedData/Build/Products/Debug-iphonesimulator/ChineseTable.app"
+          test -d "$APP"
+          (cd "$(dirname "$APP")" && zip -rq "$OLDPWD/ChineseTable-simulator-app.zip" ChineseTable.app)
+          ls -lh ChineseTable-simulator-app.zip
+
+      - name: Upload simulator app
+        uses: actions/upload-artifact@v4
+        with:
+          name: ChineseTable-simulator-app
+          path: ChineseTable-simulator-app.zip
 
       - name: Upload build log
         if: always()
