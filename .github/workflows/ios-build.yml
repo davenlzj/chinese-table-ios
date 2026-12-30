@@ -6,6 +6,20 @@ on:
   workflow_dispatch:
 
 jobs:
+  swift-syntax:
+    runs-on: ubuntu-latest
+    container: swift:6.0
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Swift compiler syntax check
+        shell: bash
+        run: |
+          set -e
+          swiftc --version
+          find ChineseTable -name '*.swift' -print0 | xargs -0 swiftc -parse
+          echo "Swift syntax OK"
+
   build:
     runs-on: macos-15-intel
     steps:
