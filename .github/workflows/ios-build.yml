@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
 
@@ -15,13 +15,13 @@ jobs:
         run: xcodebuild -version
 
       - name: List schemes
-        run: xcodebuild -project ChineseTableIOS/ChineseTable.xcodeproj -list
+        run: xcodebuild -project ChineseTable.xcodeproj -list
 
       - name: Build iOS Simulator (no signing needed)
         shell: bash
         run: |
           set -o pipefail
-          xcodebuild -project ChineseTableIOS/ChineseTable.xcodeproj \
+          xcodebuild -project ChineseTable.xcodeproj \
             -scheme ChineseTable \
             -configuration Debug \
             -sdk iphonesimulator \
