@@ -175,6 +175,7 @@ struct Product: Codable, Identifiable {
 }
 
 struct CommentItem: Codable, Identifiable {
+    var id: String { cid }
     let cid: String
     let uid: String
     let dish_id: Int
